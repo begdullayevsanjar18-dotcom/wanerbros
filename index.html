@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warner Bros. - Movies, TV Shows and Games</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Custom Styles */
+        .navbar-brand img {
+            width: 50px;
+            height: auto;
+        }
+        
+        .carousel-item img {
+            height: 700px;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .carousel-item img {
+                height: 400px;
+            }
+        }
+        
+        .section-title {
+            padding: 20px 0;
+        }
+        
+        /* YANGI: Kartalarni o'rab turuvchi container */
+        .cards-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        /* YANGI: Kartalar qatori - horizontal scroll */
+        .cards-row {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 20px;
+            padding: 20px 10px 40px 10px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #0d6efd #f8f9fa;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .cards-row::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .cards-row::-webkit-scrollbar-track {
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .cards-row::-webkit-scrollbar-thumb {
+            background: #0d6efd;
+            border-radius: 10px;
+        }
+        
+        /* YANGI: Har bir karta o'lchami */
+        .movie-card {
+            flex: 0 0 280px;
+            border: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .movie-card img {
+            border-radius: 8px 8px 0 0;
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .movie-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .movie-card .card-body {
+            padding: 20px 15px;
+            background: white;
+        }
+        
+        .movie-card .card-title {
+            color: #000;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            height: 50px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .movie-card .card-subtitle {
+            color: #0d6efd;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .movie-card .card-text {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            height: 65px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+        
+        /* YANGI: Scroll tugmalari */
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .scroll-btn:hover {
+            background-color: rgba(0, 0, 0, 0.9);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .scroll-btn.left {
+            left: 10px;
+        }
+        
+        .scroll-btn.right {
+            right: 10px;
+        }
+        
+        .footer-logo {
+            height: 40px;
+            width: auto;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin-right: 20px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+        
+        .social-icons svg {
+            width: 24px;
+            height: 24px;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover svg {
+            color: #0d6efd;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            margin-right: 25px;
+            font-size: 15px;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #0d6efd;
+            transition: width 0.3s ease;
+        }
+        
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+        
+        .footer-bottom {
+            background-color: black;
+            padding: 30px 0;
+            margin-top: 20px;
+        }
+        
+        /* YANGI: Mobile responsive */
+        @media (max-width: 768px) {
+            .movie-card {
+                flex: 0 0 250px;
+            }
+            
+            .movie-card .card-title {
+                font-size: 16px;
+                height: 45px;
+            }
+            
+            .movie-card .card-text {
+                height: 60px;
+            }
+            
+            .scroll-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .scroll-btn.left {
+                left: 5px;
+            }
+            
+            .scroll-btn.right {
+                right: 5px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .movie-card {
+                flex: 0 0 220px;
+            }
+            
+            .movie-card img {
+                height: 280px;
+            }
+            
+            .movie-card .card-title {
+                height: 40px;
+            }
+            
+            .movie-card .card-text {
+                height: 55px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="./WB.png" alt="Warner Bros Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">Movies</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">TV Shows</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Games & Apps</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Brands</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Shop</a></li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <button class="btn btn-outline-light" type="submit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="4"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="5"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="6"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="7"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="./1.jpg" class="d-block w-100" alt="Slide 1">
+                <div class="carousel-caption d-none d-md-block">
+                    <h1>Furiosa: A Mad Max Saga</h1>
+                    <p>The origin story of renegade warrior Furiosa before her encounter with Max Rockatansky</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/banner/media/browser/mncrft_hero.jpg" class="d-block w-100" alt="Slide 2">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Minecraft: The Movie</h5>
+                    <p>Live-action adaptation of the popular sandbox video game</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/movies/media/browser/the_lord_of_the_rings_the_war_of_the_rohirrim_hero_1.jpg" class="d-block w-100" alt="Slide 3">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>The Lord of the Rings: The War of the Rohirrim</h5>
+                    <p>Animated epic set 183 years before the events of The Lord of the Rings</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/movies/media/browser/joker_hero.jpg" class="d-block w-100" alt="Slide 4">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Joker: Folie à Deux</h5>
+                    <p>Musical sequel to the 2019 film Joker</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/movies/media/browser/watchers_hero.jpg" class="d-block w-100" alt="Slide 5">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>The Watchers</h5>
+                    <p>Supernatural horror film from producer M. Night Shyamalan</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/movies/media/browser/beetlejuice_hero_0.jpg" class="d-block w-100" alt="Slide 6">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Beetlejuice Beetlejuice</h5>
+                    <p>Sequel to the 1988 supernatural comedy film</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/banner/media/browser/dune2_hero.jpg" class="d-block w-100" alt="Slide 7">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Dune: Part Two</h5>
+                    <p>Sequel to the 2021 film Dune</p>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/movies/media/browser/trap_hero.jpg" class="d-block w-100" alt="Slide 8">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Trap</h5>
+                    <p>Psychological thriller film directed by M. Night Shyamalan</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <!-- WHAT'S HOT Section -->
+        <div class="section-title">
+            <h1 class="display-5 fw-bold mb-4">WHAT'S HOT</h1>
+        </div>
+
+        <div class="cards-wrapper">
+            <button class="scroll-btn left" onclick="scrollLeft('whatsHotRow')">‹</button>
+            <div class="cards-row" id="whatsHotRow">
+                <!-- 20 ta karta -->
+                <div class="movie-card">
+                    <img src="https://irs.www.warnerbros.com/keyart-jpeg/movies/media/browser/furiosa_keyart_0.jpg" class="card-img-top" alt="Furiosa: A Mad Max Saga">
+                    <div class="card-body">
+                        <h5 class="card-title">Furiosa: A Mad Max Saga</h5>
+                        <p class="card-subtitle">Action, Adventure</p>
+                        <p class="card-text">The origin story of renegade warrior Furiosa before her encounter and team-up with Mad Max.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./shazam2_keyart.jpg" class="card-img-top" alt="Shazam! Fury of the Gods">
+                    <div class="card-body">
+                        <h5 class="card-title">Shazam! Fury of the Gods</h5>
+                        <p class="card-subtitle">Action, Comedy, Fantasy</p>
+                        <p class="card-text">Billy Batson and his foster siblings face the Daughters of Atlas who seek revenge.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./3-k.jpg" class="card-img-top" alt="The Flash">
+                    <div class="card-body">
+                        <h5 class="card-title">The Flash</h5>
+                        <p class="card-subtitle">Action, Adventure, Sci-Fi</p>
+                        <p class="card-text">Barry Allen travels back in time to prevent his mother's murder, which results in unintended consequences.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./4-k.jpg" class="card-img-top" alt="Aquaman and the Lost Kingdom">
+                    <div class="card-body">
+                        <h5 class="card-title">Aquaman and the Lost Kingdom</h5>
+                        <p class="card-subtitle">Action, Adventure, Fantasy</p>
+                        <p class="card-text">Aquaman must team up with his brother Orm to protect Atlantis and the surface world.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./5-k.jpg" class="card-img-top" alt="Blue Beetle">
+                    <div class="card-body">
+                        <h5 class="card-title">Blue Beetle</h5>
+                        <p class="card-subtitle">Action, Adventure, Sci-Fi</p>
+                        <p class="card-text">Recent college grad Jaime Reyes gains superpowers when an alien scarab bonds to his body.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./6-k.jpg" class="card-img-top" alt="Wonka">
+                    <div class="card-body">
+                        <h5 class="card-title">Wonka</h5>
+                        <p class="card-subtitle">Adventure, Comedy, Family</p>
+                        <p class="card-text">The story of how Willy Wonka became the world's greatest inventor, magician and chocolate-maker.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./7-k.jpg" class="card-img-top" alt="Barbie">
+                    <div class="card-body">
+                        <h5 class="card-title">Barbie</h5>
+                        <p class="card-subtitle">Adventure, Comedy, Fantasy</p>
+                        <p class="card-text">Barbie and Ken have the time of their lives in the colorful and perfect world of Barbie Land.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./8-k.jpg" class="card-img-top" alt="The Batman">
+                    <div class="card-body">
+                        <h5 class="card-title">The Batman</h5>
+                        <p class="card-subtitle">Action, Crime, Drama</p>
+                        <p class="card-text">Batman ventures into Gotham City's underworld when a sadistic killer leaves a trail of cryptic clues.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./9-k.jpg" class="card-img-top" alt="Dune: Part Two">
+                    <div class="card-body">
+                        <h5 class="card-title">Dune: Part Two</h5>
+                        <p class="card-subtitle">Action, Adventure, Drama</p>
+                        <p class="card-text">Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://irs.www.warnerbros.com/keyart-jpeg/movies/media/browser/joker_hero.jpg" class="card-img-top" alt="Joker: Folie à Deux">
+                    <div class="card-body">
+                        <h5 class="card-title">Joker: Folie à Deux</h5>
+                        <p class="card-subtitle">Crime, Drama, Musical</p>
+                        <p class="card-text">Arthur Fleck finds love in Arkham Asylum with fellow patient Harleen Quinzel.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/movies/media/browser/beetlejuice_hero_0.jpg" class="card-img-top" alt="Beetlejuice Beetlejuice">
+                    <div class="card-body">
+                        <h5 class="card-title">Beetlejuice Beetlejuice</h5>
+                        <p class="card-subtitle">Comedy, Fantasy, Horror</p>
+                        <p class="card-text">The long-awaited sequel returns to the afterlife with the original cast reprising their roles.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/movies/media/browser/the_lord_of_the_rings_the_war_of_the_rohirrim_hero_1.jpg" class="card-img-top" alt="Lord of the Rings: War of the Rohirrim">
+                    <div class="card-body">
+                        <h5 class="card-title">Lord of the Rings: War of the Rohirrim</h5>
+                        <p class="card-subtitle">Animation, Adventure, Fantasy</p>
+                        <p class="card-text">An epic animated tale set in Middle-earth centuries before the events of the original trilogy.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./a.jpg" class="card-img-top" alt="The Suicide Squad">
+                    <div class="card-body">
+                        <h5 class="card-title">The Suicide Squad</h5>
+                        <p class="card-subtitle">Action, Adventure, Comedy</p>
+                        <p class="card-text">The supervillains are on a search-and-destroy mission with only Col. Rick Flag in their way.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./b.jpg" class="card-img-top" alt="Godzilla vs. Kong">
+                    <div class="card-body">
+                        <h5 class="card-title">Godzilla vs. Kong</h5>
+                        <p class="card-subtitle">Action, Sci-Fi, Adventure</p>
+                        <p class="card-text">The epic next chapter in the cinematic Monsterverse pits two legends against each other.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./d.png" class="card-img-top" alt="The Conjuring: The Devil Made Me Do It">
+                    <div class="card-body">
+                        <h5 class="card-title">The Conjuring: The Devil Made Me Do It</h5>
+                        <p class="card-subtitle">Horror, Mystery, Thriller</p>
+                        <p class="card-text">The Warrens investigate a murder that might be linked to a demonic possession.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./e.png" class="card-img-top" alt="Mortal Kombat">
+                    <div class="card-body">
+                        <h5 class="card-title">Mortal Kombat</h5>
+                        <p class="card-subtitle">Action, Adventure, Fantasy</p>
+                        <p class="card-text">MMA fighter Cole Young seeks out Earth's greatest champions to stand against the enemies of Outworld.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./f.jpg" class="card-img-top" alt="The Matrix Resurrections">
+                    <div class="card-body">
+                        <h5 class="card-title">The Matrix Resurrections</h5>
+                        <p class="card-subtitle">Action, Sci-Fi</p>
+                        <p class="card-text">Return to a world of two realities: one, everyday life; the other, what lies behind it.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./g.jpg" class="card-img-top" alt="Space Jam: A New Legacy">
+                    <div class="card-body">
+                        <h5 class="card-title">Space Jam: A New Legacy</h5>
+                        <p class="card-subtitle">Animation, Adventure, Comedy</p>
+                        <p class="card-text">LeBron James and the Looney Tunes team up to save his son in the Warner Bros. Server-verse.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./h.jpg" class="card-img-top" alt="The Many Saints of Newark">
+                    <div class="card-body">
+                        <h5 class="card-title">The Many Saints of Newark</h5>
+                        <p class="card-subtitle">Crime, Drama</p>
+                        <p class="card-text">A Sopranos Story: Young Anthony Soprano growing up in one of the most tumultuous eras in Newark's history.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./i.png" class="card-img-top" alt="In the Heights">
+                    <div class="card-body">
+                        <h5 class="card-title">In the Heights</h5>
+                        <p class="card-subtitle">Drama, Musical</p>
+                        <p class="card-text">The story of a vibrant community in New York's Washington Heights neighborhood.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="scroll-btn right" onclick="scrollRight('whatsHotRow')">›</button>
+        </div>
+
+        <!-- NEW RELEASES Section -->
+        <div class="section-title mt-5">
+            <h1 class="display-5 fw-bold mb-4">NEW RELEASES TO OWN</h1>
+        </div>
+
+        <div class="cards-wrapper">
+            <button class="scroll-btn left" onclick="scrollLeft('newReleasesRow')">‹</button>
+            <div class="cards-row" id="newReleasesRow">
+                <!-- 20 ta karta -->
+                <div class="movie-card">
+                    <img src="./11.png" class="card-img-top" alt="Harry Potter Complete Collection">
+                    <div class="card-body">
+                        <h5 class="card-title">Harry Potter Complete Collection</h5>
+                        <p class="card-subtitle">Fantasy, Adventure, Family</p>
+                        <p class="card-text">All eight magical films in one complete box set. The journey begins here.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./22.jpg" class="card-img-top" alt="The Lord of the Rings Trilogy">
+                    <div class="card-body">
+                        <h5 class="card-title">The Lord of the Rings Trilogy</h5>
+                        <p class="card-subtitle">Adventure, Fantasy, Drama</p>
+                        <p class="card-text">The epic trilogy that follows the quest to destroy the One Ring and save Middle-earth.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./33.jpg" class="card-img-top" alt="The Dark Knight Trilogy">
+                    <div class="card-body">
+                        <h5 class="card-title">The Dark Knight Trilogy</h5>
+                        <p class="card-subtitle">Action, Crime, Drama</p>
+                        <p class="card-text">Christopher Nolan's groundbreaking Batman trilogy in one complete collection.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./44.jpeg" class="card-img-top" alt="The Matrix Trilogy">
+                    <div class="card-body">
+                        <h5 class="card-title">The Matrix Trilogy</h5>
+                        <p class="card-subtitle">Action, Sci-Fi</p>
+                        <p class="card-text">The complete trilogy that redefined sci-fi cinema and visual effects.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./55.png" class="card-img-top" alt="Wonder Woman Collection">
+                    <div class="card-body">
+                        <h5 class="card-title">Wonder Woman Collection</h5>
+                        <p class="card-subtitle">Action, Adventure, Fantasy</p>
+                        <p class="card-text">Both Wonder Woman films featuring Gal Gadot as the iconic Amazonian warrior.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./66.jpg" class="card-img-top" alt="The Hobbit Trilogy">
+                    <div class="card-body">
+                        <h5 class="card-title">The Hobbit Trilogy</h5>
+                        <p class="card-subtitle">Adventure, Fantasy</p>
+                        <p class="card-text">Bilbo Baggins' unexpected journey through Middle-earth in three epic films.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./77.jpg" class="card-img-top" alt="DCEU Collection">
+                    <div class="card-body">
+                        <h5 class="card-title">DCEU Collection</h5>
+                        <p class="card-subtitle">Action, Adventure, Sci-Fi</p>
+                        <p class="card-text">Major films from the DC Extended Universe featuring Superman, Batman, and more.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./88.jpg" class="card-img-top" alt="The Conjuring Universe">
+                    <div class="card-body">
+                        <h5 class="card-title">The Conjuring Universe</h5>
+                        <p class="card-subtitle">Horror, Mystery, Thriller</p>
+                        <p class="card-text">The terrifying universe based on the case files of Ed and Lorraine Warren.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./99.jpg" class="card-img-top" alt="Mad Max Collection">
+                    <div class="card-body">
+                        <h5 class="card-title">Mad Max Collection</h5>
+                        <p class="card-subtitle">Action, Adventure, Sci-Fi</p>
+                        <p class="card-text">The post-apocalyptic saga of Max Rockatansky across multiple films.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://irs.www.warnerbros.com/keyart-jpeg/movies/media/browser/barbie_hero.jpg" class="card-img-top" alt="Barbie Collection">
+                    <div class="card-body">
+                        <h5 class="card-title">Barbie Collection</h5>
+                        <p class="card-subtitle">Comedy, Fantasy, Adventure</p>
+                        <p class="card-text">The complete Barbie cinematic universe with animated and live-action films.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./shazam2_keyart.jpg" class="card-img-top" alt="Shazam! Collection">
+                    <div class="card-body">
+                        <h5 class="card-title">Shazam! Collection</h5>
+                        <p class="card-subtitle">Action, Comedy, Fantasy</p>
+                        <p class="card-text">Both Shazam! films featuring the adventures of the world's mightiest mortal.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./b.jpg" class="card-img-top" alt="Aquaman Collection">
+                    <div class="card-body">
+                        <h5 class="card-title">Aquaman Collection</h5>
+                        <p class="card-subtitle">Action, Adventure, Fantasy</p>
+                        <p class="card-text">Dive into the underwater kingdom of Atlantis with Arthur Curry.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/movies/media/browser/watchers_hero.jpg" class="card-img-top" alt="The Watchers">
+                    <div class="card-body">
+                        <h5 class="card-title">The Watchers</h5>
+                        <p class="card-subtitle">Horror, Mystery</p>
+                        <p class="card-text">Supernatural horror film from producer M. Night Shyamalan.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/movies/media/browser/trap_hero.jpg" class="card-img-top" alt="Trap">
+                    <div class="card-body">
+                        <h5 class="card-title">Trap</h5>
+                        <p class="card-subtitle">Thriller, Mystery</p>
+                        <p class="card-text">Psychological thriller film directed by M. Night Shyamalan.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://irs.www.warnerbros.com/hero-banner-jpeg/banner/media/browser/mncrft_hero.jpg" class="card-img-top" alt="Minecraft">
+                    <div class="card-body">
+                        <h5 class="card-title">Minecraft</h5>
+                        <p class="card-subtitle">Action, Adventure</p>
+                        <p class="card-text">Live-action adaptation of the popular sandbox video game.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./a.jpg" class="card-img-top" alt="The Suicide Squad 2">
+                    <div class="card-body">
+                        <h5 class="card-title">The Suicide Squad 2</h5>
+                        <p class="card-subtitle">Action, Adventure</p>
+                        <p class="card-text">The supervillains are on a search-and-destroy mission.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./f.jpg" class="card-img-top" alt="Matrix 4">
+                    <div class="card-body">
+                        <h5 class="card-title">Matrix Resurrections</h5>
+                        <p class="card-subtitle">Action, Sci-Fi</p>
+                        <p class="card-text">Return to a world of two realities.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./g.jpg" class="card-img-top" alt="Space Jam 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Space Jam: A New Legacy</h5>
+                        <p class="card-subtitle">Animation, Comedy</p>
+                        <p class="card-text">LeBron James and the Looney Tunes team up.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./h.jpg" class="card-img-top" alt="Sopranos">
+                    <div class="card-body">
+                        <h5 class="card-title">The Many Saints of Newark</h5>
+                        <p class="card-subtitle">Crime, Drama</p>
+                        <p class="card-text">A Sopranos Story.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./i.png" class="card-img-top" alt="In the Heights 2">
+                    <div class="card-body">
+                        <h5 class="card-title">In the Heights</h5>
+                        <p class="card-subtitle">Musical, Drama</p>
+                        <p class="card-text">Story of a vibrant community.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="scroll-btn right" onclick="scrollRight('newReleasesRow')">›</button>
+        </div>
+
+        <!-- MOVIE NIGHT FAVORITES Section -->
+        <div class="section-title mt-5">
+            <h1 class="display-5 fw-bold mb-4">MOVIE NIGHT FAVORITES</h1>
+        </div>
+
+        <div class="cards-wrapper">
+            <button class="scroll-btn left" onclick="scrollLeft('movieNightRow')">‹</button>
+            <div class="cards-row" id="movieNightRow">
+                <!-- 20 ta karta -->
+                <div class="movie-card">
+                    <img src="./11.png" class="card-img-top" alt="Harry Potter 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Harry Potter 1</h5>
+                        <p class="card-subtitle">Fantasy, Adventure</p>
+                        <p class="card-text">Harry discovers he's a wizard and attends Hogwarts.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./22.jpg" class="card-img-top" alt="Lord of the Rings 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Lord of the Rings 1</h5>
+                        <p class="card-subtitle">Fantasy, Adventure</p>
+                        <p class="card-text">Frodo begins his journey to destroy the One Ring.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./33.jpg" class="card-img-top" alt="Dark Knight">
+                    <div class="card-body">
+                        <h5 class="card-title">The Dark Knight</h5>
+                        <p class="card-subtitle">Action, Crime</p>
+                        <p class="card-text">Batman faces the Joker in Gotham City.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./44.jpeg" class="card-img-top" alt="Matrix 1">
+                    <div class="card-body">
+                        <h5 class="card-title">The Matrix</h5>
+                        <p class="card-subtitle">Action, Sci-Fi</p>
+                        <p class="card-text">Neo discovers the truth about reality.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./55.png" class="card-img-top" alt="Wonder Woman 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Wonder Woman</h5>
+                        <p class="card-subtitle">Action, Fantasy</p>
+                        <p class="card-text">Diana leaves her home to fight in World War I.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./66.jpg" class="card-img-top" alt="Hobbit 1">
+                    <div class="card-body">
+                        <h5 class="card-title">The Hobbit 1</h5>
+                        <p class="card-subtitle">Fantasy, Adventure</p>
+                        <p class="card-text">Bilbo Baggins joins Thorin's company.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./77.jpg" class="card-img-top" alt="Superman">
+                    <div class="card-body">
+                        <h5 class="card-title">Superman</h5>
+                        <p class="card-subtitle">Action, Adventure</p>
+                        <p class="card-text">The Man of Steel protects Metropolis.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./88.jpg" class="card-img-top" alt="Conjuring 1">
+                    <div class="card-body">
+                        <h5 class="card-title">The Conjuring</h5>
+                        <p class="card-subtitle">Horror, Mystery</p>
+                        <p class="card-text">The Warrens investigate a haunted farmhouse.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./99.jpg" class="card-img-top" alt="Mad Max 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Mad Max: Fury Road</h5>
+                        <p class="card-subtitle">Action, Adventure</p>
+                        <p class="card-text">Max and Furiosa escape from Immortan Joe.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="https://irs.www.warnerbros.com/keyart-jpeg/movies/media/browser/barbie_hero.jpg" class="card-img-top" alt="Barbie Movie">
+                    <div class="card-body">
+                        <h5 class="card-title">Barbie Movie</h5>
+                        <p class="card-subtitle">Comedy, Fantasy</p>
+                        <p class="card-text">Barbie and Ken explore the real world.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./shazam2_keyart.jpg" class="card-img-top" alt="Shazam 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Shazam!</h5>
+                        <p class="card-subtitle">Action, Comedy</p>
+                        <p class="card-text">Billy Batson can transform into an adult superhero.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./b.jpg" class="card-img-top" alt="Aquaman 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Aquaman</h5>
+                        <p class="card-subtitle">Action, Fantasy</p>
+                        <p class="card-text">Arthur Curry becomes king of Atlantis.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./3-k.jpg" class="card-img-top" alt="The Flash">
+                    <div class="card-body">
+                        <h5 class="card-title">The Flash Movie</h5>
+                        <p class="card-subtitle">Action, Sci-Fi</p>
+                        <p class="card-text">Barry Allen travels through the multiverse.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./4-k.jpg" class="card-img-top" alt="Aquaman 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Aquaman 2</h5>
+                        <p class="card-subtitle">Action, Fantasy</p>
+                        <p class="card-text">Aquaman faces new underwater threats.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./5-k.jpg" class="card-img-top" alt="Blue Beetle">
+                    <div class="card-body">
+                        <h5 class="card-title">Blue Beetle</h5>
+                        <p class="card-subtitle">Action, Sci-Fi</p>
+                        <p class="card-text">Jaime Reyes gains alien superpowers.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./6-k.jpg" class="card-img-top" alt="Wonka Movie">
+                    <div class="card-body">
+                        <h5 class="card-title">Wonka</h5>
+                        <p class="card-subtitle">Adventure, Comedy</p>
+                        <p class="card-text">Young Willy Wonka's chocolate-making journey.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./7-k.jpg" class="card-img-top" alt="Barbie 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Barbie 2</h5>
+                        <p class="card-subtitle">Comedy, Fantasy</p>
+                        <p class="card-text">New adventures in Barbie Land.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./8-k.jpg" class="card-img-top" alt="Batman 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Batman Returns</h5>
+                        <p class="card-subtitle">Action, Crime</p>
+                        <p class="card-text">Batman faces Penguin and Catwoman.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./9-k.jpg" class="card-img-top" alt="Dune 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Dune: Part One</h5>
+                        <p class="card-subtitle">Sci-Fi, Adventure</p>
+                        <p class="card-text">Paul Atreides arrives on the desert planet Arrakis.</p>
+                    </div>
+                </div>
+
+                <div class="movie-card">
+                    <img src="./e.png" class="card-img-top" alt="Mortal Kombat 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Mortal Kombat 2</h5>
+                        <p class="card-subtitle">Action, Fantasy</p>
+                        <p class="card-text">Earthrealm's champions battle Outworld.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="scroll-btn right" onclick="scrollRight('movieNightRow')"></button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5">
+        <div class="container">
+            <div class="row align-items-center py-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <a href="#" class="d-flex align-items-center text-decoration-none text-white">
+                        <img src="./WB.png" class="footer-logo me-2" alt="Warner Bros Logo">
+                        <span>TM & © 2024 Warner Bros. Entertainment Inc. All rights reserved.</span>
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="social-icons d-flex justify-content-md-end">
+                        <span class="me-3">Follow us:</span>
+                        <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a>
+                        <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-twitter-x" viewBox="0 0 16 16"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg></a>
+                        <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
+                        <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom mt-4 pt-4 border-top border-secondary">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="footer-links mb-3">
+                            <a href="#">Company</a>
+                            <a href="#">WB Services</a>
+                            <a href="#">Press Releases</a>
+                            <a href="#">WBD Careers</a>
+                            <a href="#">International</a>
+                            <a href="#">Help</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="footer-links mb-3">
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Sourced Traffic Disclosure</a>
+                            <a href="#">Ad Choices</a>
+                            <a href="#">Accessibility</a>
+                            <a href="#">Cookie Settings</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll funksiyalari
+        function scrollLeft(rowId) {
+            const row = document.getElementById(rowId);
+            row.scrollBy({ left: -300, behavior: 'smooth' });
+        }
+        
+        function scrollRight(rowId) {
+            const row = document.getElementById(rowId);
+            row.scrollBy({ left: 300, behavior: 'smooth' });
+        }
+        
+        // Auto-scroll qo'shimcha
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('.cards-row');
+            rows.forEach(row => {
+                row.addEventListener('wheel', (e) => {
+                    if (e.deltaY !== 0) {
+                        e.preventDefault();
+                        row.scrollLeft += e.deltaY;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
